@@ -11,27 +11,27 @@
       .titletext { font-family: 'Courier New', monospace; font-size: 13px; fill: #7f8aa6; }
       .promptcmd { font-family: 'Courier New', monospace; font-size: 15px; fill: #5dc9f2; white-space: pre; }
       .promptcursor { fill: #5dc9f2; }
-      @keyframes promptClip0 { 0.0% { width: 0.0px; animation-timing-function: steps(19, jump-end); } 12.283% { width: 171.0px; animation-timing-function: steps(1, jump-end); } 21.172% { width: 171.0px; animation-timing-function: steps(19, jump-end); } 28.081% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 100% { width: 0.0px; animation-timing-function: steps(1, jump-end); } }
-      @keyframes promptClip1 { 0% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 31.313% { width: 0.0px; animation-timing-function: steps(20, jump-end); } 44.242% { width: 180.0px; animation-timing-function: steps(1, jump-end); } 53.131% { width: 180.0px; animation-timing-function: steps(20, jump-end); } 60.404% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 100% { width: 0.0px; animation-timing-function: steps(1, jump-end); } }
-      @keyframes promptClip2 { 0% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 63.636% { width: 0.0px; animation-timing-function: steps(24, jump-end); } 79.152% { width: 216.0px; animation-timing-function: steps(1, jump-end); } 88.04% { width: 216.0px; animation-timing-function: steps(24, jump-end); } 96.768% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 100% { width: 0.0px; animation-timing-function: steps(1, jump-end); } }
-      .promptClipRect0 { animation: promptClip0 12.375s infinite; }
-.promptClipRect1 { animation: promptClip1 12.375s infinite; }
-.promptClipRect2 { animation: promptClip2 12.375s infinite; }
-      @keyframes promptCursorMove { 0.0% { transform: translateX(0.0px); animation-timing-function: steps(19, jump-end); } 12.283% { transform: translateX(171.0px); animation-timing-function: steps(1, jump-end); } 21.172% { transform: translateX(171.0px); animation-timing-function: steps(19, jump-end); } 28.081% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 100% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 0% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 31.313% { transform: translateX(0.0px); animation-timing-function: steps(20, jump-end); } 44.242% { transform: translateX(180.0px); animation-timing-function: steps(1, jump-end); } 53.131% { transform: translateX(180.0px); animation-timing-function: steps(20, jump-end); } 60.404% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 100% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 0% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 63.636% { transform: translateX(0.0px); animation-timing-function: steps(24, jump-end); } 79.152% { transform: translateX(216.0px); animation-timing-function: steps(1, jump-end); } 88.04% { transform: translateX(216.0px); animation-timing-function: steps(24, jump-end); } 96.768% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 100% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } }
-      .promptcursor { animation: promptCursorMove 12.375s infinite, blink 1s steps(1) infinite; }
+      @keyframes promptClip0 { 0.0% { width: 0.0px; animation-timing-function: steps(21, jump-end); } 14.769% { width: 189.0px; animation-timing-function: steps(1, jump-end); } 24.44% { width: 189.0px; animation-timing-function: steps(21, jump-end); } 32.747% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 100% { width: 0.0px; animation-timing-function: steps(1, jump-end); } }
+      @keyframes promptClip1 { 0% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 36.264% { width: 0.0px; animation-timing-function: steps(20, jump-end); } 50.33% { width: 180.0px; animation-timing-function: steps(1, jump-end); } 60.0% { width: 180.0px; animation-timing-function: steps(20, jump-end); } 67.912% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 100% { width: 0.0px; animation-timing-function: steps(1, jump-end); } }
+      @keyframes promptClip2 { 0% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 71.429% { width: 0.0px; animation-timing-function: steps(14, jump-end); } 81.275% { width: 126.0px; animation-timing-function: steps(1, jump-end); } 90.945% { width: 126.0px; animation-timing-function: steps(14, jump-end); } 96.484% { width: 0.0px; animation-timing-function: steps(1, jump-end); } 100% { width: 0.0px; animation-timing-function: steps(1, jump-end); } }
+      .promptClipRect0 { animation: promptClip0 11.375s infinite; }
+.promptClipRect1 { animation: promptClip1 11.375s infinite; }
+.promptClipRect2 { animation: promptClip2 11.375s infinite; }
+      @keyframes promptCursorMove { 0.0% { transform: translateX(0.0px); animation-timing-function: steps(21, jump-end); } 14.769% { transform: translateX(189.0px); animation-timing-function: steps(1, jump-end); } 24.44% { transform: translateX(189.0px); animation-timing-function: steps(21, jump-end); } 32.747% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 100% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 0% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 36.264% { transform: translateX(0.0px); animation-timing-function: steps(20, jump-end); } 50.33% { transform: translateX(180.0px); animation-timing-function: steps(1, jump-end); } 60.0% { transform: translateX(180.0px); animation-timing-function: steps(20, jump-end); } 67.912% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 100% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 0% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 71.429% { transform: translateX(0.0px); animation-timing-function: steps(14, jump-end); } 81.275% { transform: translateX(126.0px); animation-timing-function: steps(1, jump-end); } 90.945% { transform: translateX(126.0px); animation-timing-function: steps(14, jump-end); } 96.484% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } 100% { transform: translateX(0.0px); animation-timing-function: steps(1, jump-end); } }
+      .promptcursor { animation: promptCursorMove 11.375s infinite, blink 1s steps(1) infinite; }
       .fadein, .typewriter, .swatch { animation: fadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
       @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     </style>
     
       <clipPath id="promptClip0">
-        <rect x="79.0" y="580" width="171.0" height="20" class="promptClipRect0" />
+        <rect x="79.0" y="580" width="189.0" height="20" class="promptClipRect0" />
       </clipPath>
       <clipPath id="promptClip1">
         <rect x="79.0" y="580" width="180.0" height="20" class="promptClipRect1" />
       </clipPath>
       <clipPath id="promptClip2">
-        <rect x="79.0" y="580" width="216.0" height="20" class="promptClipRect2" />
+        <rect x="79.0" y="580" width="126.0" height="20" class="promptClipRect2" />
       </clipPath>
   </defs>
   
@@ -83,7 +83,7 @@
       <text x="416.0" y="332" class="fieldline typewriter" style="animation-delay:1.04s"><tspan class="label">Contact.GitHub:</tspan> <tspan class="value">github.com/pangeran-droid</tspan></text>
       <text x="416.0" y="354" class="fieldline typewriter" style="animation-delay:1.10s"><tspan class="label">Contact.LinkedIn:</tspan> <tspan class="value">linkedin.com/in/oji-jie-494708436</tspan></text>
       <text x="416.0" y="376" class="fieldline typewriter" style="animation-delay:1.16s"><tspan class="label">GitHub.Repos:</tspan> <tspan class="value">39</tspan></text>
-      <text x="416.0" y="398" class="fieldline typewriter" style="animation-delay:1.22s"><tspan class="label">GitHub.Stars:</tspan> <tspan class="value">180</tspan></text>
+      <text x="416.0" y="398" class="fieldline typewriter" style="animation-delay:1.22s"><tspan class="label">GitHub.Stars:</tspan> <tspan class="value">181</tspan></text>
       <text x="416.0" y="420" class="fieldline typewriter" style="animation-delay:1.28s"><tspan class="label">GitHub.Followers:</tspan> <tspan class="value">13</tspan></text>
       <text x="416.0" y="442" class="fieldline typewriter" style="animation-delay:1.34s"><tspan class="label">GitHub.Languages:</tspan> <tspan class="value">Python, JavaScript, Blade, HTML</tspan></text>
       <text x="416.0" y="464" class="fieldline typewriter" style="animation-delay:1.40s"><tspan class="label">GitHub.Contributions:</tspan> <tspan class="value">540</tspan></text>
@@ -100,8 +100,8 @@
   <text x="34" y="570" class="prompt">┌──(pangeran-droid@github-[~]</text>
   <text x="34" y="594" class="prompt">└─$ </text>
   
-      <text x="79.0" y="594" class="promptcmd" clip-path="url(#promptClip0)" textLength="171.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">informatics student</text>
+      <text x="79.0" y="594" class="promptcmd" clip-path="url(#promptClip0)" textLength="189.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Ilmu Komputer student</text>
       <text x="79.0" y="594" class="promptcmd" clip-path="url(#promptClip1)" textLength="180.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">junior web developer</text>
-      <text x="79.0" y="594" class="promptcmd" clip-path="url(#promptClip2)" textLength="216.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cybersecurity enthusiast</text>
+      <text x="79.0" y="594" class="promptcmd" clip-path="url(#promptClip2)" textLength="126.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Ig : fauji_i06</text>
   <rect x="79.0" y="580.0" width="8" height="16" class="promptcursor" />
 </svg>
