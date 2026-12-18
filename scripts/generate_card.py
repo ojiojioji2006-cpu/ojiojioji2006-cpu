@@ -8,8 +8,8 @@ Kali look: red "user@host" header/prompt, cyan/blue field values,
 light-blue ASCII art, navy window background.
 
 Env vars:
-  GITHUB_LOGIN   - github username to fetch stats for (required)
-  GITHUB_TOKEN   - token with at least public read access (required for live stats)
+  GITHUB_LOGIN   - ojiojioji2006-cpu
+  GITHUB_TOKEN   - ${{ secrets.GITHUB_TOKEN }}
   AVATAR_PATH    - optional explicit path to an avatar image
   OUT_PATH       - output svg path (default: profile.svg)
 """
@@ -30,18 +30,19 @@ OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 # Field list shown on the right, neofetch-style.
 # ---------------------------------------------------------------------------
 PROFILE_FIELDS = [
-    ("Role", "informatics student"),
-    ("Focus", "junior web developer & cybersecurity enthusiast"),
-    ("Stack.Frontend", "html, css, javascript"),
-    ("Stack.Backend", "php, laravel, codeigniter"),
-    ("Stack.Scripting", "python"),
-    ("Stack.Database", "mysql"),
-    ("Stack.Security", "burp suite"),
-    ("Environment", "linux, git, github, vscode"),
-    ("Interests", "cybersecurity"),
+    ("Role", "Ilmu Komputer (UNiversity Of Bina Bangsa Getsempena | Google Student Ambassador"),
+    ("Focus", "Full-Stack Web & AI Engineering"),
+    ("Location", "Banda Aceh, Indonesia"),
+    ("Stack.Frontend", "React, Vite, Tailwind CSS, JavaScript"),
+    ("Stack.Backend", "Python (Flask, Streamlit), PHP (Laravel), Express"),
+    ("Stack.AI", "PyTorch, OpenCV, MediaPipe, Gemini API"),
+    ("Stack.Database", "PostgreSQL (pgvector), MySQL, SQLite, Supabase"),
+    ("Projects.Active", "GameZone TopUp (Flask + Digiflazz), Smart-Dry Guard"),
+    ("Projects.AI", "KIPRAH, VERI-GUARD AI, Anemia CV Screening"),
     ("Contact.GitHub", f"github.com/{LOGIN}"),
-    ("Contact.Telegram", "t.me/pangeran1337"),
+    ("Contact.LinkedIn", "linkedin.com/in/oji-jie-494708436"),
 ]
+
 
 # ---- Kali color scheme -----------------------------------------------------
 BG_COLOR = "#0b1120"          # terminal window background (deep navy)
