@@ -4,7 +4,6 @@ ASCII Profile Card Generator - ojiojioji2006-cpu
 """
 
 import os
-import sys
 import random
 import glob
 from xml.sax.saxutils import escape as xml_escape
@@ -12,7 +11,6 @@ from xml.sax.saxutils import escape as xml_escape
 random.seed()
 
 LOGIN = "ojiojioji2006-cpu"
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 
 # ---------------------------------------------------------------------------
@@ -127,9 +125,6 @@ def ascii_rows_from_image(path):
 
 
 def ascii_rows_dragon():
-    """Procedural Kali-dragon-ish silhouette (stylized, dotted) when no
-    avatar is provided — echoes the curled-tail dragon look of the
-    reference screenshot using the character ramp for shading."""
     rows_n = max(1, round(ART_COLS * (CELL_W / CELL_H)))
     mid_chars = ":;."
 
@@ -241,106 +236,6 @@ def build_prompt_typing_svg(commands, x, y):
     style = "\n      ".join(keyframes_css) + "\n      " + clip_anim_css + "\n      " + cursor_css
     defs = "".join(groups_svg)
     return style, defs, "".join(text_svg), cursor_svg, max_w
-
-
-def fetch_github_stats(login, token):
-    stats = {
-        "repos": "N/A", "stars": "N/A", "followers": "N/A",
-        "contributions": "N/A", "top_languages": "N/A",
-    }
-    if not token:
-        return stats
-    try:
-        import requests
-        from datetime import datetime, timezone
-
-        headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
-
-        user_resp = requests.get(f"https://api.github.com/users/{login}", headers=headers, timeout=15)
-        user_resp.raise_for_status()
-        user = user_resp.json()
-        stats["followers"] = str(user.get("followers", "N/A"))
-        stats["repos"] = str(user.get("public_repos", "N/A"))
-
-        repos = []
-        repos_url = f"https://api.github.com/users/{login}/repos?per_page=100&type=owner"
-        seen_repo_urls = set()
-        while repos_url:
-            if repos_url in seen_repo_urls:
-                raise ValueError("GitHub repository pagination returned a repeated URL")
-            seen_repo_urls.add(repos_url)
-            repos_resp = requests.get(repos_url, headers=headers, timeout=15)
-            repos_resp.raise_for_status()
-            page_repos = repos_resp.json()
-            if not isinstance(page_repos, list):
-                raise ValueError("GitHub repository response was not a list")
-            repos.extend(page_repos)
-            repos_url = repos_resp.links.get("next", {}).get("url")
-
-        stats["stars"] = str(sum(r.get("stargazers_count", 0) for r in repos if not r.get("fork")))
-
-        lang_count = {}
-        for r in repos:
-            lang = r.get("language")
-            if lang:
-                lang_count[lang] = lang_count.get(lang, 0) + 1
-        top_langs = sorted(lang_count, key=lang_count.get, reverse=True)[:4]
-        stats["top_languages"] = ", ".join(top_langs) if top_langs else "N/A"
-
-        current_year = datetime.now(timezone.utc).year
-        from_date = f"{current_year}-01-01T00:00:00Z"
-        to_date = f"{current_year}-12-31T23:59:59Z"
-
-        graphql_query = """
-        query($login: String!, $from: DateTime!, $to: DateTime!) {
-          user(login: $login) {
-            contributionsCollection(from: $from, to: $to) {
-              contributionCalendar {
-                totalContributions
-              }
-            }
-          }
-        }
-        """
-
-        graphql_resp = requests.post(
-            "https://api.github.com/graphql",
-            headers=headers,
-            json={
-                "query": graphql_query,
-                "variables": {
-                    "login": login,
-                    "from": from_date,
-                    "to": to_date,
-                },
-            },
-            timeout=15,
-        )
-        graphql_resp.raise_for_status()
-        graphql_data = graphql_resp.json()
-
-        if graphql_data.get("errors"):
-            print(
-                f"warning: failed to fetch GitHub contributions: {graphql_data['errors']}",
-                file=sys.stderr,
-            )
-        else:
-            user_data = graphql_data.get("data", {}).get("user")
-            if user_data:
-                contributions = user_data.get(
-                    "contributionsCollection", {}
-                ).get(
-                    "contributionCalendar", {}
-                ).get(
-                    "totalContributions"
-                )
-
-                if contributions is not None:
-                    stats["contributions"] = str(contributions)
-
-    except Exception as e:
-        print(f"warning: failed to fetch live stats: {e}", file=sys.stderr)
-    return stats
 
 
 def build_svg(art_rows, fields):
@@ -486,16 +381,7 @@ def main():
         print("no avatar found, using procedural Kali-dragon placeholder art")
         art_rows = ascii_rows_dragon()
 
-    stats = fetch_github_stats(LOGIN, TOKEN)
-
     fields = list(PROFILE_FIELDS)
-    fields.extend([
-        ("GitHub.Repos", stats["repos"]),
-        ("GitHub.Stars", stats["stars"]),
-        ("GitHub.Followers", stats["followers"]),
-        ("GitHub.Languages", stats["top_languages"]),
-        ('GitHub.Contributions', stats["contributions"])
-    ])
 
     svg = build_svg(art_rows, fields)
     os.makedirs(os.path.dirname(OUT_PATH) or ".", exist_ok=True)
