@@ -50,9 +50,9 @@ PALETTE = ["#0b1120", "#e8384f", "#3ddc84", "#ffd166", "#4d8cff",
            "#b16cff", "#39e0d0", "#e8e8e8"]
 
 PROMPT_COMMANDS = [
-    "informatics student",
+    "Ilmu Komputer student",
     "junior web developer",
-    "cybersecurity enthusiast",
+    "Ig : fauji_i06",
 ]
 PROMPT_TYPE_SPEED = 0.08
 PROMPT_DELETE_SPEED = 0.045
