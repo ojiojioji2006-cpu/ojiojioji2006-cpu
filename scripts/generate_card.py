@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """
-
-Env vars:
-  GITHUB_LOGIN   - ojiojioji2006-cpu
-  GITHUB_TOKEN   - ${{ secrets.GITHUB_TOKEN }}
-  AVATAR_PATH    - optional explicit path to an avatar image
-  OUT_PATH       - output svg path (default: profile.svg)
+ASCII Profile Card Generator - ojiojioji2006-cpu
 """
 
 import os
@@ -16,7 +11,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 random.seed()
 
-LOGIN = os.environ.get("GITHUB_LOGIN", "kali")
+LOGIN = "ojiojioji2006-cpu"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 
@@ -24,7 +19,7 @@ OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 # Field list shown on the right, neofetch-style.
 # ---------------------------------------------------------------------------
 PROFILE_FIELDS = [
-    ("Role", "Ilmu Komputer (UNiversity Of Bina Bangsa Getsempena | Google Student Ambassador"),
+    ("Role", "Ilmu Komputer (University of Bina Bangsa Getsempena) | Google Student Ambassador"),
     ("Focus", "Full-Stack Web & AI Engineering"),
     ("Location", "Banda Aceh, Indonesia"),
     ("Stack.Frontend", "React, Vite, Tailwind CSS, JavaScript"),
@@ -141,7 +136,6 @@ def ascii_rows_dragon():
     def in_dragon(x, y):
         nx = (x - ART_COLS * 0.42) / (ART_COLS / 2)
         ny = (y - rows_n * 0.5) / (rows_n / 2)
-        # a loose spiral/curl shape reminiscent of the Kali dragon curve
         r = (nx ** 2 + ny ** 2) ** 0.5
         theta = (nx * 3.4 + ny * 2.1)
         spiral = abs((r * 5.0 - theta) % 2.0 - 1.0) < 0.22
@@ -293,7 +287,6 @@ def fetch_github_stats(login, token):
         top_langs = sorted(lang_count, key=lang_count.get, reverse=True)[:4]
         stats["top_languages"] = ", ".join(top_langs) if top_langs else "N/A"
 
-        # GitHub contributions for the current year via GraphQL API.
         current_year = datetime.now(timezone.utc).year
         from_date = f"{current_year}-01-01T00:00:00Z"
         to_date = f"{current_year}-12-31T23:59:59Z"
@@ -349,6 +342,7 @@ def fetch_github_stats(login, token):
         print(f"warning: failed to fetch live stats: {e}", file=sys.stderr)
     return stats
 
+
 def build_svg(art_rows, fields):
     PAD = 34
     ART_W = ART_COLS * CELL_W
@@ -371,8 +365,8 @@ def build_svg(art_rows, fields):
     info_bottom = swatch_y + SWATCH + 10
 
     ART_OFFSET_Y = -12
-  
-    art_top = fields_start_y +  ART_OFFSET_Y
+
+    art_top = fields_start_y + ART_OFFSET_Y
     art_bottom = art_top + ART_H
     content_bottom = max(info_bottom, art_bottom)
 
@@ -439,7 +433,6 @@ def build_svg(art_rows, fields):
 
     W = max(W, typed_x + cmd_max_w + PAD)
 
-    # --- window chrome (title bar + traffic-light dots + title label) -----
     title_text = f"{LOGIN}@github: ~"
     chrome_svg = f'''
   <rect x="0" y="0" width="{W:.0f}" height="{H:.0f}" rx="10" fill="{BG_COLOR}" />
