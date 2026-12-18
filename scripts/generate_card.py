@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
 """
-Kali-Linux-terminal-styled neofetch profile SVG generator.
-
-Same engine as the original script, but wrapped in a dark terminal window
-(title bar + traffic-light dots) and recolored to match the classic
-Kali look: red "user@host" header/prompt, cyan/blue field values,
-light-blue ASCII art, navy window background.
 
 Env vars:
   GITHUB_LOGIN   - ojiojioji2006-cpu
